@@ -21,6 +21,7 @@ export type Database = {
           day: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           builds?: number
           chats?: number
@@ -44,6 +45,7 @@ export type Database = {
           project_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           data: string
@@ -76,6 +78,7 @@ export type Database = {
           project_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           first_published_at?: string
           project_id: string
@@ -91,15 +94,16 @@ export type Database = {
       project_versions: {
         Row: {
           created_at: string
-          files: Json
+          files: NonNullable<Json>
           id: string
           label: string
           project_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
-          files?: Json
+          files?: NonNullable<Json>
           id?: string
           label?: string
           project_id: string
@@ -107,7 +111,7 @@ export type Database = {
         }
         Update: {
           created_at?: string
-          files?: Json
+          files?: NonNullable<Json>
           id?: string
           label?: string
           project_id?: string
@@ -131,6 +135,7 @@ export type Database = {
           project_id: string
           visited_at: string
         }
+        ComputedFields: never
         Insert: {
           device?: string
           id?: never
@@ -152,10 +157,10 @@ export type Database = {
           created_at: string
           custom_domain: string
           description: string
-          files: Json
+          files: NonNullable<Json>
           framework: string
           id: string
-          messages: Json
+          messages: NonNullable<Json>
           name: string
           published_at: string | null
           published_files: Json | null
@@ -167,14 +172,15 @@ export type Database = {
           user_id: string
           visibility: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           custom_domain?: string
           description?: string
-          files?: Json
+          files?: NonNullable<Json>
           framework?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           name?: string
           published_at?: string | null
           published_files?: Json | null
@@ -190,10 +196,10 @@ export type Database = {
           created_at?: string
           custom_domain?: string
           description?: string
-          files?: Json
+          files?: NonNullable<Json>
           framework?: string
           id?: string
-          messages?: Json
+          messages?: NonNullable<Json>
           name?: string
           published_at?: string | null
           published_files?: Json | null
@@ -214,6 +220,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           plan?: string
           premium_until?: string | null
@@ -234,6 +241,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           id?: string
           role: Database["public"]["Enums"]["app_role"]
@@ -255,9 +263,9 @@ export type Database = {
         Args: { _months?: number; _premium: boolean; _uid: string }
         Returns: undefined
       }
-      admin_stats: { Args: never; Returns: Json }
+      admin_stats: { Args: Record<PropertyKey, never>; Returns: Json }
       admin_users: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           created_at: string
           email: string
@@ -288,14 +296,14 @@ export type Database = {
       }
       is_premium: { Args: { _uid: string }; Returns: boolean }
       list_published_projects: {
-        Args: never
+        Args: Record<PropertyKey, never>
         Returns: {
           id: string
           updated_at: string
         }[]
       }
-      my_quota: { Args: never; Returns: Json }
-      pk_today: { Args: never; Returns: string }
+      my_quota: { Args: Record<PropertyKey, never>; Returns: Json }
+      pk_today: { Args: Record<PropertyKey, never>; Returns: string }
       plan_of: { Args: { _uid: string }; Returns: string }
       project_stats: { Args: { _project: string }; Returns: Json }
       publish_allowance: { Args: { _uid: string }; Returns: Json }
