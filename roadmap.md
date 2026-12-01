@@ -1,9 +1,9 @@
 # Roadmap
 
-- [x] Apple + Google sign-in buttons
-- [x] Phase 1a: remove Nexora branding/badge from published apps
-- [ ] Phase 1b: clean name-based links (/p/nova-ai)
-- [ ] Phase 1c: custom domain guide per project (user must buy domain, e.g. nova.com)
-- [ ] Phase 2: Liquid Glass & Convex design across app
-- [ ] Phase 3: Google login exchange error (blocked on Google Client Secret check)
-- [ ] Phase 5: Play Store / Uptodown packaging guide
+## Single unified implementation
+- [ ] AI generation quality, visible real progress, automatic syntax checks, free chat, and voice/image input.
+- [ ] Audit and repair non-payment controls across the existing pages; keep paid-plan buttons marked “Coming soon.”
+- [ ] Secure publishing with editable short slugs, one lifetime free publish, paid-change rules, and private-project remix protection.
+- [ ] Preserve the current app map while improving the studio header, mobile project drawer, device preview, QR, and ZIP export.
+- [ ] Enforce plan rules and owner-only administration; separate platform visitors from published-app traffic and report actual paid revenue only.
+- [ ] Add focused tests, verify key user flows and responsive screens, inspect build/runtime signals, and document any external blocker.
