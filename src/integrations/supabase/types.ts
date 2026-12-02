@@ -36,6 +36,25 @@ export type Database = {
         }
         Relationships: []
       }
+      platform_visits: {
+        Row: {
+          device: string
+          id: number
+          visited_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          device?: string
+          id?: number
+          visited_at?: string
+        }
+        Update: {
+          device?: string
+          id?: number
+          visited_at?: string
+        }
+        Relationships: []
+      }
       project_assets: {
         Row: {
           created_at: string
@@ -90,6 +109,36 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      project_slug_aliases: {
+        Row: {
+          created_at: string
+          owner_id: string
+          project_id: string
+          slug: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          owner_id: string
+          project_id: string
+          slug: string
+        }
+        Update: {
+          created_at?: string
+          owner_id?: string
+          project_id?: string
+          slug?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "project_slug_aliases_project_id_fkey"
+            columns: ["project_id"]
+            isOneToOne: false
+            referencedRelation: "projects"
+            referencedColumns: ["id"]
+          },
+        ]
       }
       project_versions: {
         Row: {
@@ -162,6 +211,7 @@ export type Database = {
           id: string
           messages: NonNullable<Json>
           name: string
+          public_slug: string | null
           published_at: string | null
           published_files: Json | null
           published_hash: string | null
@@ -182,6 +232,7 @@ export type Database = {
           id?: string
           messages?: NonNullable<Json>
           name?: string
+          public_slug?: string | null
           published_at?: string | null
           published_files?: Json | null
           published_hash?: string | null
@@ -201,6 +252,7 @@ export type Database = {
           id?: string
           messages?: NonNullable<Json>
           name?: string
+          public_slug?: string | null
           published_at?: string | null
           published_files?: Json | null
           published_hash?: string | null
@@ -216,6 +268,7 @@ export type Database = {
       user_plans: {
         Row: {
           plan: string
+          plan_source: string
           premium_until: string | null
           updated_at: string
           user_id: string
@@ -223,12 +276,14 @@ export type Database = {
         ComputedFields: never
         Insert: {
           plan?: string
+          plan_source?: string
           premium_until?: string | null
           updated_at?: string
           user_id: string
         }
         Update: {
           plan?: string
+          plan_source?: string
           premium_until?: string | null
           updated_at?: string
           user_id?: string
@@ -259,6 +314,10 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      admin_grant_plan: {
+        Args: { _months?: number; _plan: string; _uid: string }
+        Returns: undefined
+      }
       admin_set_plan: {
         Args: { _months?: number; _premium: boolean; _uid: string }
         Returns: undefined
@@ -275,6 +334,18 @@ export type Database = {
           premium_until: string
         }[]
       }
+      admin_users_v2: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          created_at: string
+          email: string
+          id: string
+          last_sign_in_at: string
+          plan: string
+          plan_source: string
+          premium_until: string
+        }[]
+      }
       consume_ai: { Args: { _kind: string }; Returns: Json }
       get_published_project: {
         Args: { _id: string }
@@ -282,6 +353,19 @@ export type Database = {
           description: string
           files: Json
           name: string
+          sale_contact: string
+          sale_price: string
+          updated_at: string
+        }[]
+      }
+      get_published_project_by_slug: {
+        Args: { _slug: string }
+        Returns: {
+          description: string
+          files: Json
+          id: string
+          name: string
+          public_slug: string
           sale_contact: string
           sale_price: string
           updated_at: string
@@ -307,6 +391,17 @@ export type Database = {
       plan_of: { Args: { _uid: string }; Returns: string }
       project_stats: { Args: { _project: string }; Returns: Json }
       publish_allowance: { Args: { _uid: string }; Returns: Json }
+      publish_project: {
+        Args: {
+          _files: Json
+          _hash: string
+          _name: string
+          _project: string
+          _slug: string
+        }
+        Returns: Json
+      }
+      record_platform_visit: { Args: { _device: string }; Returns: undefined }
       record_visit: {
         Args: { _device: string; _project: string }
         Returns: undefined
